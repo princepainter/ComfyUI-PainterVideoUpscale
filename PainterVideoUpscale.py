@@ -17,13 +17,15 @@ class PainterVideoUpscale:
                 "negative": ("CONDITIONING",),
                 "vae": ("VAE",),
                 "video": ("IMAGE",),
-                "start_image": ("IMAGE",),
-                "end_image": ("IMAGE",),
                 "upscale_method": (s.upscale_methods,),
                 "width": ("INT", {"default": 512, "min": 0, "max": 16384, "step": 1}),
                 "height": ("INT", {"default": 512, "min": 0, "max": 16384, "step": 1}),
                 "length": ("INT", {"default": 81, "min": 1, "max": 16384, "step": 4}),
                 "crop": (s.crop_methods,),
+            },
+            "optional": {
+                "start_image": ("IMAGE",),
+                "end_image": ("IMAGE",),
             }
         }
     
@@ -32,8 +34,7 @@ class PainterVideoUpscale:
     FUNCTION = "execute"
     CATEGORY = "Painter/Video"
     
-    def execute(self, positive, negative, vae, video, start_image, end_image, 
-                upscale_method, width, height, length, crop):
+    def execute(self, positive, negative, vae, video, upscale_method, width, height, length, crop, start_image=None, end_image=None):
         if width == 0 and height == 0:
             scaled_video = video
         else:
