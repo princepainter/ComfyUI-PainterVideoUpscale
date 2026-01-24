@@ -3,6 +3,7 @@
 ---
 
 **English** | **中文**
+<img width="1027" height="526" alt="image" src="https://github.com/user-attachments/assets/70d7b9dd-3a93-409c-895e-017b347e34b2" />
 
 
 - **Video Upscale & Encode | 视频放大与编码**  
